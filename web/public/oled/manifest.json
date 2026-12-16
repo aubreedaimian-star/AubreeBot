@@ -1,0 +1,315 @@
+{
+  "width": 128,
+  "height": 64,
+  "format": "1-bit, row-major MSB first, 1=lit",
+  "animations": {
+    "idle": {
+      "label": "平静",
+      "frame_count": 6,
+      "durations_ms": [
+        1450,
+        850,
+        700,
+        65,
+        85,
+        100
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "curious": {
+      "label": "好奇",
+      "frame_count": 9,
+      "durations_ms": [
+        160,
+        100,
+        360,
+        100,
+        140,
+        100,
+        360,
+        100,
+        160
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "gentle": {
+      "label": "温柔",
+      "frame_count": 4,
+      "durations_ms": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "mischievous": {
+      "label": "小调皮",
+      "frame_count": 4,
+      "durations_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "listening": {
+      "label": "聆听",
+      "frame_count": 4,
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "thinking": {
+      "label": "思考",
+      "frame_count": 3,
+      "durations_ms": [
+        260,
+        260,
+        260
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "happy": {
+      "label": "开心",
+      "frame_count": 5,
+      "durations_ms": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "cuddle": {
+      "label": "撒娇",
+      "frame_count": 5,
+      "durations_ms": [
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "excited": {
+      "label": "超开心",
+      "frame_count": 4,
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "content": {
+      "label": "满足",
+      "frame_count": 4,
+      "durations_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "shy": {
+      "label": "害羞",
+      "frame_count": 1,
+      "durations_ms": [
+        1000
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "angry": {
+      "label": "生气",
+      "frame_count": 4,
+      "durations_ms": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "sad": {
+      "label": "委屈",
+      "frame_count": 5,
+      "durations_ms": [
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "sleepy": {
+      "label": "困困",
+      "frame_count": 4,
+      "durations_ms": [
+        450,
+        450,
+        450,
+        450
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "sleep": {
+      "label": "睡觉",
+      "frame_count": 4,
+      "durations_ms": [
+        750,
+        750,
+        750,
+        750
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "waking": {
+      "label": "刚睡醒",
+      "frame_count": 5,
+      "durations_ms": [
+        130,
+        110,
+        110,
+        110,
+        800
+      ],
+      "loop": false,
+      "hardware_gate": false
+    },
+    "heating": {
+      "label": "暖气开启",
+      "frame_count": 8,
+      "durations_ms": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "target_reached": {
+      "label": "温度达成",
+      "frame_count": 4,
+      "durations_ms": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "connecting": {
+      "label": "连接中",
+      "frame_count": 3,
+      "durations_ms": [
+        300,
+        300,
+        300
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "connected": {
+      "label": "连接成功",
+      "frame_count": 4,
+      "durations_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "low_battery": {
+      "label": "低电量（预留）",
+      "frame_count": 4,
+      "durations_ms": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "loop": true,
+      "hardware_gate": true
+    },
+    "charging": {
+      "label": "充电中（预留）",
+      "frame_count": 4,
+      "durations_ms": [
+        250,
+        250,
+        250,
+        250
+      ],
+      "loop": true,
+      "hardware_gate": true
+    },
+    "annoyed": {
+      "label": "嫌弃",
+      "frame_count": 1,
+      "durations_ms": [
+        1000
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "surprised": {
+      "label": "吃惊",
+      "frame_count": 1,
+      "durations_ms": [
+        1000
+      ],
+      "loop": true,
+      "hardware_gate": false
+    },
+    "speaking": {
+      "label": "说话",
+      "frame_count": 8,
+      "durations_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "hardware_gate": false
+    }
+  }
+}

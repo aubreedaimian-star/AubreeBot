@@ -1,0 +1,8 @@
+# Runtime dependencies for the voice companion backend (Python 3.10+)
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+python-dotenv>=1.0
+numpy>=1.26
+edge-tts>=6.1.12      # free neural TTS (no API key); output is MP3
+miniaudio>=1.59       # MP3 decoding without ffmpeg

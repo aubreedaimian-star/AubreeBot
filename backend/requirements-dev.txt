@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0
+pytest-asyncio>=0.23
+python-multipart>=0.0.9   # only for the fake upstream server used in tests

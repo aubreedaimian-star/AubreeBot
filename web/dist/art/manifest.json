@@ -1,0 +1,314 @@
+{
+  "version": "2.1.0",
+  "status": "V2 artwork reorganized; asset content unchanged; hardware integration untested",
+  "scene": {
+    "path": "scenes/scene-room-day.webp",
+    "width": 1672,
+    "height": 941,
+    "robotPlacementPct": {
+      "left": 47,
+      "top": 51,
+      "width": 26
+    },
+    "hotspotsPct": {
+      "radiator": {
+        "x": 49.5,
+        "y": 48,
+        "w": 20,
+        "h": 28
+      },
+      "alarm": {
+        "x": 60,
+        "y": 21,
+        "w": 6,
+        "h": 12
+      }
+    },
+    "variants": {
+      "day": "scenes/scene-room-day.webp",
+      "sunset": "scenes/scene-room-sunset.webp",
+      "night": "scenes/scene-room-night.webp",
+      "snow": "scenes/scene-room-snow.webp"
+    },
+    "weatherNote": "sunset/night/snow are derived color grades on same image; snow is illustrative overlay; use only actual time or explicitly selected cosmetic weather, not inferred weather"
+  },
+  "character": {
+    "blank": "characters/character-robot-front-blank.png",
+    "idle": "characters/character-robot-front-idle.png",
+    "canvas": [
+      1024,
+      1024
+    ],
+    "screenRectPx": {
+      "x": 296,
+      "y": 470,
+      "width": 421,
+      "height": 210
+    },
+    "screenRectPct": {
+      "left": 28.9062,
+      "top": 45.8984,
+      "width": 41.1133,
+      "height": 20.5078
+    },
+    "views": [
+      "characters/character-robot-three-quarter.png",
+      "characters/character-robot-side.png",
+      "characters/character-robot-back.png",
+      "characters/character-robot-back-tail.png"
+    ],
+    "note": "front is new independent image, side/back are legacy concept cutouts, back-tail aliases legacy tail view; not a 3D consistent turnaround. ears/sprout cosmetic. No firmware OLED data included."
+  },
+  "expressions": {
+    "idle": "expressions/expression-idle.png",
+    "happy": "expressions/expression-happy.png",
+    "talking": "expressions/expression-talking.png",
+    "thinking": "expressions/expression-thinking.png",
+    "surprised": "expressions/expression-surprised.png",
+    "mischievous": "expressions/expression-mischievous.png",
+    "sleeping": "expressions/expression-sleeping.png",
+    "heating": "expressions/expression-heating.png",
+    "alarm": "expressions/expression-alarm.png",
+    "gentle": "expressions/expression-gentle.png",
+    "annoyed": "expressions/expression-annoyed.png",
+    "bashful": "expressions/expression-bashful.png",
+    "shy": "expressions/expression-shy.png",
+    "cold": "expressions/expression-cold.png",
+    "target_ok": "expressions/expression-target-ok.png",
+    "error": "expressions/expression-error.png",
+    "blink": "expressions/expression-blink.png"
+  },
+  "expressionCanvas": [
+    512,
+    256
+  ],
+  "expressionScope": "illustrative web-only fallback; never use as source for firmware or claim exact hardware sync",
+  "animations": {
+    "move": {
+      "frames": [
+        "animations/move/animation-move-frame-00.png",
+        "animations/move/animation-move-frame-01.png",
+        "animations/move/animation-move-frame-02.png",
+        "animations/move/animation-move-frame-03.png"
+      ],
+      "sheet": "animations/move/animation-move-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    },
+    "greet": {
+      "frames": [
+        "animations/greet/animation-greet-frame-00.png",
+        "animations/greet/animation-greet-frame-01.png",
+        "animations/greet/animation-greet-frame-02.png",
+        "animations/greet/animation-greet-frame-03.png"
+      ],
+      "sheet": "animations/greet/animation-greet-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        150,
+        170,
+        190,
+        180
+      ],
+      "loop": false,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    },
+    "breathing": {
+      "frames": [
+        "animations/breathing/animation-breathing-frame-00.png",
+        "animations/breathing/animation-breathing-frame-01.png",
+        "animations/breathing/animation-breathing-frame-02.png",
+        "animations/breathing/animation-breathing-frame-03.png"
+      ],
+      "sheet": "animations/breathing/animation-breathing-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        550,
+        550,
+        550,
+        550
+      ],
+      "loop": true,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    },
+    "sleep": {
+      "frames": [
+        "animations/sleep/animation-sleep-frame-00.png",
+        "animations/sleep/animation-sleep-frame-01.png",
+        "animations/sleep/animation-sleep-frame-02.png",
+        "animations/sleep/animation-sleep-frame-03.png"
+      ],
+      "sheet": "animations/sleep/animation-sleep-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        650,
+        650,
+        650,
+        650
+      ],
+      "loop": true,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    },
+    "heating": {
+      "frames": [
+        "animations/heating/animation-heating-frame-00.png",
+        "animations/heating/animation-heating-frame-01.png",
+        "animations/heating/animation-heating-frame-02.png",
+        "animations/heating/animation-heating-frame-03.png"
+      ],
+      "sheet": "animations/heating/animation-heating-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        350,
+        350,
+        500,
+        350
+      ],
+      "loop": true,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    },
+    "pet": {
+      "frames": [
+        "animations/pet/animation-pet-frame-00.png",
+        "animations/pet/animation-pet-frame-01.png",
+        "animations/pet/animation-pet-frame-02.png",
+        "animations/pet/animation-pet-frame-03.png"
+      ],
+      "sheet": "animations/pet/animation-pet-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        150,
+        200,
+        250,
+        180
+      ],
+      "loop": false,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    },
+    "blink": {
+      "frames": [
+        "animations/blink/animation-blink-frame-00.png",
+        "animations/blink/animation-blink-frame-01.png",
+        "animations/blink/animation-blink-frame-02.png",
+        "animations/blink/animation-blink-frame-03.png"
+      ],
+      "sheet": "animations/blink/animation-blink-sheet.png",
+      "frameSize": [
+        512,
+        512
+      ],
+      "durationsMs": [
+        350,
+        100,
+        350,
+        500
+      ],
+      "loop": false,
+      "scope": "web cosmetic preview; not firmware animation or physical motion"
+    }
+  },
+  "icons": {
+    "alarm": "icons/icon-alarm.svg",
+    "camera": "icons/icon-camera.svg",
+    "check": "icons/icon-check.svg",
+    "connection": "icons/icon-connection.svg",
+    "decorate": "icons/icon-decorate.svg",
+    "diary": "icons/icon-diary.svg",
+    "environment": "icons/icon-environment.svg",
+    "heart": "icons/icon-heart.svg",
+    "heating": "icons/icon-heating.svg",
+    "home": "icons/icon-home.svg",
+    "humidity": "icons/icon-humidity.svg",
+    "mood": "icons/icon-mood.svg",
+    "move": "icons/icon-move.svg",
+    "pause": "icons/icon-pause.svg",
+    "pet": "icons/icon-pet.svg",
+    "play": "icons/icon-play.svg",
+    "seed": "icons/icon-seed.svg",
+    "settings": "icons/icon-settings.svg",
+    "shop": "icons/icon-shop.svg",
+    "talk": "icons/icon-talk.svg",
+    "temperature": "icons/icon-temperature.svg",
+    "warning": "icons/icon-warning.svg"
+  },
+  "props": {
+    "black-cat": "props/prop-black-cat.png",
+    "books": "props/prop-books.png",
+    "box": "props/prop-box.png",
+    "chair": "props/prop-chair.png",
+    "clock": "props/prop-clock.png",
+    "cushion": "props/prop-cushion.png",
+    "desk": "props/prop-desk.png",
+    "flowers": "props/prop-flowers.png",
+    "lamp": "props/prop-lamp.png",
+    "mug": "props/prop-mug.png",
+    "picture": "props/prop-picture.png",
+    "plant": "props/prop-plant.png",
+    "rabbit": "props/prop-rabbit.png",
+    "radiator": "props/prop-radiator.png",
+    "rug": "props/prop-rug.png",
+    "shelf": "props/prop-shelf.png"
+  },
+  "ui": {
+    "bubble-sage": "ui/ui-bubble-sage.svg",
+    "bubble": "ui/ui-bubble.svg",
+    "button-primary": "ui/ui-button-primary.svg",
+    "button-secondary": "ui/ui-button-secondary.svg",
+    "chart-frame": "ui/ui-chart-frame.svg",
+    "journal-frame": "ui/ui-journal-frame.svg",
+    "panel": "ui/ui-panel.svg",
+    "toggle-off": "ui/ui-toggle-off.svg",
+    "toggle-on": "ui/ui-toggle-on.svg"
+  },
+  "verification": {
+    "accepted": "Request accepted; not verified",
+    "watching": "Watching for temperature rise",
+    "confirmed": "Temperature rise confirmed",
+    "no_rise": "Rise not confirmed",
+    "busy": "Node busy",
+    "denied": "Request denied",
+    "offline": "Node offline",
+    "unknown": "Status unavailable"
+  },
+  "prohibited": [
+    "fictional telemetry",
+    "auto heat by default",
+    "blind retry",
+    "fake battery/charging",
+    "autonomous long-distance movement"
+  ],
+  "statusPolicy": {
+    "watching": "neutral waiting; never use heating/confirmed art",
+    "confirmed": "verified threshold met, only if node reports confirmed; does not imply room comfort",
+    "no_rise": "not confirmed, never retry automatically",
+    "offline": "unknown telemetry, no physical action from asset library",
+    "low_battery": "disabled",
+    "charging": "disabled"
+  },
+  "naming": "lowercase kebab-case with type prefix; stable semantic IDs unchanged; use paths from manifest"
+}

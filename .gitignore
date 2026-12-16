@@ -1,0 +1,20 @@
+# secrets - never commit
+firmware/CompanionRobot/secrets.h
+backend/.env
+# generated / local
+firmware/CompanionRobot/build/
+backend/.venv/
+backend/debug_audio/
+logs/
+__pycache__/
+.pytest_cache/
+firmware/HeaterNode/secrets.h
+firmware/CompanionRobot/alarm_music_audio.h
+web/node_modules/
+web/.venv/
+web/data/
+node_modules/
+.venv/
+.env
+secrets.h
+*.log

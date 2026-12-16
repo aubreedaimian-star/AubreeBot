@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"
+     stroke="#203341" stroke-width="4.8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Aubree · blue fleece</title>
+  <defs>
+    <g id="track">
+      <path fill="#627584" d="M70 158C33 153 19 172 18 244C17 319 30 345 68 344Z"/>
+      <path stroke-width="3.4" d="M31 175l24 3M24 194l28 2M20 217l30 1M18 242h32M18 267l31-1M20 291l30-2M24 313l28-3M32 332l24-4"/>
+    </g>
+  </defs>
+  <use href="#track"/>
+  <use href="#track" transform="translate(400) scale(-1 1)"/>
+  <path fill="#415768" d="M77 165L101 109L305 106L324 163M90 331Q86 369 109 369H289Q312 369 308 333"/>
+  <!-- The two rails carry the board. Their lower ends disappear behind the front. -->
+  <path fill="#b3e0ef" d="M55 171Q54 145 62 110C65 91 76 80 90 81Q114 80 111 104L103 149M298 149L290 104C286 89 296 79 310 80Q332 79 339 110Q347 144 344 174"/>
+  <g stroke-width="3.8">
+    <path fill="#516676" d="M122 115V94Q122 90 127 90H149V113M177 112V98H206V109M271 109V91H288V111"/>
+    <path fill="#65a298" d="M107 110L291 105L294 122L105 127Z"/>
+    <path fill="#b3e0ef" d="M241 105L237 54L263 50L268 107Z"/>
+    <g transform="rotate(-8 204 49)">
+      <path fill="#425b69" d="M128 36Q122 36 126 43L140 62Q143 66 152 66H264Q271 66 274 59L282 40Q283 36 278 36Z"/>
+      <path d="M130 45H278" stroke-width="3"/>
+      <circle cx="253" cy="55" r="4.4" fill="#c9eb86" stroke="none"/>
+    </g>
+    <path d="M191 145Q184 114 155 94Q152 84 162 87C201 105 221 104 251 86" stroke-width="11"/>
+    <path d="M191 145Q184 114 155 94Q152 84 162 87C201 105 221 104 251 86" stroke="#ffa751" stroke-width="5.2"/>
+  </g>
+  <!-- Long edges describe the box. Only the compressed corners break into tufts. -->
+  <path fill="#b3e0ef" d="M45 197Q42 181 49 169Q48 152 66 148Q73 134 96 136Q108 128 126 133Q200 129 273 132Q294 128 304 136Q327 135 333 148Q351 151 351 169Q359 182 355 196C359 227 358 273 356 301Q359 320 350 328Q349 347 332 348Q319 362 297 357Q272 362 248 358Q191 361 143 358Q121 362 101 357Q77 362 68 348Q51 347 50 329Q40 319 44 302C41 266 42 224 45 197Z"/>
+  <path fill="#101e2a" d="M114 172Q199 170 287 172Q306 172 306 191L305 271Q305 291 287 292Q201 294 112 292Q94 291 94 272L95 191Q95 173 114 172Z"/>
+  <path stroke-width="3" d="M75 316q4 8 12 7M317 322q7 0 10-7"/>
+</svg>

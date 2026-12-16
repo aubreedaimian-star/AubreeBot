@@ -1,0 +1,2 @@
+# Extra packages for the fully offline voice-recognition mode (ASR_PROVIDER=local)
+faster-whisper>=1.0

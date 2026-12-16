@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Companion">
+<meta name="theme-color" content="#f7e9c6">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.json">
+<title>Companion</title>
+<style>
+/* ============ palette: change the look here ============ */
+:root{
+  --sky:#bfe3e8; --paper:#fdf3d7; --paper2:#f7e9c6; --wood:#8b5a2b; --wood2:#c98f4f; --ink:#4a3424;
+  --mut:#9a7b5c; --leaf:#6fb35a; --leaf2:#4f8f43; --coral:#ef7d62; --teal:#4fa3a5; --heart:#e5484d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper2);color:var(--ink);
+  font:15px/1.35 ui-rounded,"SF Pro Rounded","Nunito","Trebuchet MS",system-ui,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 18px);max-width:480px;margin:auto}
+.card{background:var(--paper);border:3px solid var(--wood);border-radius:10px;box-shadow:inset 0 0 0 3px #f0d9a6,0 3px 0 var(--wood);
+  padding:12px 14px;margin:12px 0}
+h2{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--wood)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.name{font-size:22px;font-weight:800;letter-spacing:.02em}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--paper);border:2px solid var(--wood2);color:var(--mut)}
+.pill.ok{color:var(--leaf2);border-color:var(--leaf)}
+#stageWrap{position:relative;padding:0;overflow:hidden}
+canvas.px{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.bubble{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:86%;background:#fff;border:3px solid var(--ink);
+  border-radius:12px;padding:6px 11px;font-weight:700;font-size:13px;line-height:1.25;text-align:center;white-space:nowrap;box-shadow:0 3px 0 rgba(74,52,36,.25)}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.hearts{display:flex;align-items:center;gap:8px;padding:10px 14px 12px}
+.hearts canvas{width:150px}
+.hearts .lbl{font-size:12px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--paper2);border:2px solid #e8c992;border-radius:8px;padding:8px;text-align:center}
+.tile b{display:block;font-size:22px}
+.tile span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{background:var(--paper2);border:2px solid #e8c992;border-radius:8px;padding:5px 0 6px;font-size:12px}
+.day canvas{width:28px;display:block;margin:3px auto}
+.day .m{font-weight:800}
+.day .z{color:var(--mut);font-size:11px}
+.sum{margin-top:8px;font-size:13px;color:var(--mut)}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+button{font:inherit;font-weight:800;color:var(--ink);background:#ffe9a8;border:3px solid var(--wood);border-radius:10px;
+  padding:12px 4px;box-shadow:0 4px 0 var(--wood);cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wood)}
+button.green{background:#c9ec9e}button.coral{background:#ffc7b3}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}
+input[type=time]{font:inherit;font-size:18px;padding:8px;border:3px solid var(--wood2);border-radius:8px;background:#fff;color:var(--ink);flex:1}
+.legend{font-size:11px;color:var(--mut);display:flex;gap:12px;margin-top:4px}
+.legend i{display:inline-block;width:10px;height:4px;margin-right:4px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--paper);
+  padding:9px 14px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin-top:14px}
+.foot a{color:var(--wood)}
+.note{font-size:11px;color:var(--mut);margin-top:6px}
+</style></head><body>
+
+<div class="top"><div class="name" id="nm">Companion</div><div class="pill" id="conn">connecting…</div></div>
+
+<div class="card" id="stageWrap" style="padding:0">
+  <canvas class="px" id="stage" width="160" height="116"></canvas>
+  <div class="bubble" id="say">…</div>
+  <div class="hearts"><canvas class="px" id="hearts" width="100" height="9"></canvas><div class="lbl" id="bondLbl"></div></div>
+</div>
+
+<div class="card"><h2>Room now</h2>
+  <div class="tiles">
+    <div class="tile"><b id="tT">--</b><span>temp</span></div>
+    <div class="tile"><b id="tH">--</b><span>humidity</span></div>
+    <div class="tile"><b id="tC">--</b><span id="tCl">cozy</span></div>
+  </div>
+  <div class="note" id="heat"></div>
+</div>
+
+<div class="card"><h2 id="chartTitle">Room today</h2>
+  <canvas class="px" id="chart" width="300" height="110"></canvas>
+  <div class="legend"><span><i style="background:var(--coral)"></i>temperature</span><span><i style="background:var(--teal);opacity:.5"></i>humidity</span><span id="range"></span></div>
+</div>
+
+<div class="card"><h2>Mornings</h2>
+  <div class="days" id="days"></div>
+  <div class="sum" id="sum"></div>
+</div>
+
+<div class="card"><h2>Do something</h2>
+  <div class="btns">
+    <button class="coral" onclick="pet()">Pet</button>
+    <button onclick="toggleAlarm()" id="alBtn">Alarm</button>
+    <button class="green" onclick="heater()">Heater</button>
+  </div>
+  <div class="row" id="alRow" style="display:none"><input type="time" id="alT"><button onclick="saveAlarm()">Save</button><button onclick="offAlarm()">Off</button></div>
+</div>
+
+<div class="foot"><a href="/">full dashboard</a> · heater status is inferred from room temperature</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= ART (shared with the Flutter app) =======================
+   Every sprite is a grid of characters; each character is a colour from ART.pal ('.' = empty).
+   Change colours or redraw a sprite here; nothing else in the page needs to change.         */
+const ART = {
+  pal: {o:'#4a3424', w:'#f6e7c8', s:'#e2c9a0', k:'#2f4f4f', e:'#9ff0c8', a:'#ef7d62', c:'#f4a6a6',
+        f:'#8b5a2b', b:'#7fb7ff', r:'#e5484d', R:'#f7a8a8', y:'#ffd25e', Y:'#ffb22e', g:'#6fb35a', G:'#4f8f43',
+        l:'#ffffff', p:'#c9b6ff', n:'#3b5b8c'},
+  robot: [
+    ".......aa.......",
+    ".......oo.......",
+    "..oooooooooooo..",
+    ".owwwwwwwwwwwwo.",
+    ".owkkkkkkkkkkwo.",
+    ".owkkkkkkkkkkwo.",
+    ".owkkkkkkkkkkwo.",
+    ".owkkkkkkkkkkwo.",
+    ".owkkkkkkkkkkwo.",
+    ".owwwwwwwwwwwso.",
+    "..oooooooooooo..",
+    "...owwwwwwwwo...",
+    "..oowwwwwwwwoo..",
+    "...owwsswwwso...",
+    "...oooooooooo...",
+    "....ff....ff....",
+  ],
+  faceAt: [3, 4],            // where a face (10 x 5) goes on the robot
+  faces: {
+    idle:   ["..........","..e....e..","..e....e..","c..eeee..c",".........."],
+    happy:  ["..e....e..",".e.e..e.e.","..........","c...ee...c",".........."],
+    love:   [".r.r..r.r.",".rrr..rrr.","..r....r..","c..eeee..c",".........."],
+    sleepy: ["..........",".ee....ee.","..........","....ee....",".........."],
+    cold:   ["..........",".ee....ee.","..........",".e.e.e.e..","..e.e.e.e."],
+    hot:    ["b.........",".e......e.","..........","...eeee...","...e..e..."],
+    sad:    ["..........","..e....e..","..b....b..","...eeee...","..e....e.."],
+    alarm:  ["..e....e..","..e....e..","..e....e..","..........","..e....e.."],
+    off:    ["..........","..........","..........","..........",".........."],
+  },
+  heart:  [".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."],
+  heartE: [".RR.RR.","R..R..R","R.....R",".R...R.","..R.R..","...R..."],
+  sun:    ["...y...",".y.y.y.","..yYy..","yyYYYyy","..yYy..",".y.y.y.","...y..."],
+  cloud:  ["...yy..","..yYYy.",".llyyll","lllllll",".lllll.","......."],
+  bed:    ["n......","nppp...","nllllll","nnnnnnn","n.....n","......."],
+  zz:     ["oooo...","..o....",".o.....","oooo...","....ooo","....o..",".....oo"],
+  flower: [".p.","pyp",".g."],
+  flake:  [".l.","lll",".l."],
+};
+/* ================================================================================== */
+
+const DEMO = /demo/.test(location.search) || window.PET_DEMO === true;
+const OWNER = "Aubree";
+const $ = id => document.getElementById(id);
+function sprite(ctx, rows, x, y, scale = 1, override) {
+  rows.forEach((r, j) => [...r].forEach((ch, i) => {
+    if (ch === '.') return;
+    ctx.fillStyle = (override && override[ch]) || ART.pal[ch] || '#000';
+    ctx.fillRect(x + i * scale, y + j * scale, scale, scale);
+  }));
+}
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200); }
+
+/* ---------------- state ---------------- */
+let S = null, DAY = [], WAKE = [], mood = 'idle', burst = 0, t0 = performance.now();
+
+function pickMood(s) {
+  if (!s) return 'off';
+  const n = s.insight || {}, st = s.state;
+  if (s.alarm && s.alarm.ringing) return 'alarm';
+  if (st === 'SLEEPING') return 'sleepy';
+  if (burst > 0) return 'love';
+  const hcv = (n.heater_check || {}).verdict, warming = hcv === 'watching' || (hcv === 'confirmed' && !(n.heater_check || {}).timer_ended);
+  if (n.comfort === 'cold' || (n.comfort === 'chilly' && !warming)) return 'cold';
+  if (warming) return 'happy';
+  if (n.comfort === 'hot') return 'hot';
+  if ((n.bond ?? 60) < 25) return 'sad';
+  if (st === 'HAPPY' || st === 'EXCITED') return 'happy';
+  return 'idle';
+}
+function line(s) {
+  if (!s) return "I can't see the robot. Same Wi-Fi?";
+  const n = s.insight || {}, hc = (n.heater_check || {}).verdict, h = new Date().getHours();
+  if (s.alarm && s.alarm.ringing) return `${OWNER}! GET UP!`;
+  if (s.state === 'SLEEPING') return 'Zzz… do not poke me.';
+  if (burst > 0) return 'Okay, fine. Keep going.';
+  if (hc === 'no_rise' || hc === 'fell') return "Heater's not warming. Not my fault.";
+  if (hc === 'watching') return 'Pressed the heater. Watching the room…';
+  if (hc === 'confirmed' && (n.heater_check || {}).timer_ended) return 'Heater gave up. Two hours, as usual.';
+  if (hc === 'confirmed') return "Heater's working. You're welcome.";
+  if (n.comfort === 'cold') return "It's freezing in here. Do something.";
+  if (n.comfort === 'chilly') return 'Bit nippy. Just saying.';
+  if (n.comfort === 'hot') return "It's a sauna. Open a window.";
+  if (n.humidity_class === 'dry') return 'Air is dry. Drink some water.';
+  if (n.humidity_class === 'damp') return "It's damp. Window, ten minutes.";
+  if ((n.bond ?? 60) < 25) return 'Oh. You remembered I exist.';
+  if (h < 11) return `Morning, ${OWNER}. Look at you, upright.`;
+  if (h < 18) return 'All good here. Room is comfy.';
+  return 'Bed at a normal time tonight? Ha.';
+}
+
+/* ---------------- drawing ---------------- */
+function drawStage(now) {
+  const c = $('stage'), x = c.getContext('2d'), W = c.width, H = c.height, h = new Date().getHours();
+  const G = 84, night = h < 6 || h >= 20, dusk = (h >= 17 && h < 20) || (h >= 6 && h < 8);
+  const sky = night ? ['#2b3a67', '#34477a', '#3e5287'] : dusk ? ['#f4b998', '#f7c9a6', '#f6dab7'] : ['#9fd6e6', '#b8e2ec', '#d4f0ef'];
+  for (let j = 0; j < G; j++) { x.fillStyle = j < G / 3 ? sky[0] : j < 2 * G / 3 ? sky[1] : sky[2]; x.fillRect(0, j, W, 1); }
+  if (night) for (let i = 0; i < 18; i++) { x.fillStyle = (i + Math.floor(now / 700)) % 5 ? '#e9e6ff' : '#2b3a67'; x.fillRect((i * 37) % W, (i * 13) % 34 + 30, 1, 1); }
+  else sprite(x, ART.sun, W - 20, 34, 1);
+  // ground
+  x.fillStyle = '#8ccf6a'; x.fillRect(0, G, W, H - G);
+  x.fillStyle = '#6fb35a'; x.fillRect(0, G, W, 3);
+  for (let i = 0; i < W; i += 9) { x.fillStyle = '#4f8f43'; x.fillRect(i + ((i * 7) % 5), G + 5 + (i % 4) * 6, 1, 2); }
+  [[14, G + 10], [38, G + 20], [118, G + 14], [142, G + 24], [128, G + 7]].forEach(([fx, fy]) => sprite(x, ART.flower, fx, fy, 1));
+  // weather
+  if (mood === 'cold') for (let i = 0; i < 9; i++) sprite(x, ART.flake, (i * 19 + now / 60) % W, (i * 23 + now / 25) % G, 1);
+  // robot: bob, shiver when cold, hop when happy
+  const sc = 3, bw = 16 * sc, bx = (W - bw) / 2;
+  let by = G - 16 * sc + 6 + Math.round(Math.sin(now / 450) * 1.5);
+  let shake = mood === 'cold' || mood === 'alarm' ? (Math.floor(now / 60) % 2 ? 1 : -1) : 0;
+  if (mood === 'happy' || mood === 'love') by -= Math.abs(Math.round(Math.sin(now / 160) * 4));
+  x.fillStyle = 'rgba(74,52,36,.18)'; x.fillRect(bx + 8, G + 4, bw - 16, 3);
+  const screen = mood === 'off' ? {k: '#555'} : null;
+  sprite(x, ART.robot, bx + shake, by, sc, screen);
+  let face = ART.faces[mood] || ART.faces.idle;
+  if (mood === 'idle' && Math.floor(now / 160) % 25 === 0) face = ART.faces.sleepy;   // blink
+  sprite(x, face, bx + shake + ART.faceAt[0] * sc, by + ART.faceAt[1] * sc, sc);
+  if (mood === 'sleepy') sprite(x, ART.zz, bx + bw - 2, by - 10 + Math.round(Math.sin(now / 500) * 2), 1);
+  if (burst > 0) {
+    for (let i = 0; i < 5; i++) { const k = (now / 12 + i * 40) % 60; sprite(x, ART.heart, bx + 6 + i * 9, by - k / 2, 1); }
+  }
+}
+function drawHearts(bond) {
+  const c = $('hearts'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+  const full = Math.round((bond ?? 0) / 10);
+  for (let i = 0; i < 10; i++) sprite(x, i < full ? ART.heart : ART.heartE, i * 10, 1, 1);
+  $('bondLbl').textContent = bond == null ? '' : bond < 25 ? 'feeling ignored' : bond > 70 ? 'besties' : 'friends';
+}
+function drawChart(pts) {   // pts: [{t, h}] oldest first
+  const c = $('chart'), x = c.getContext('2d'), W = c.width, H = c.height;
+  x.fillStyle = '#fdf3d7'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#f0e0bb'; for (let j = 20; j < H; j += 22) x.fillRect(0, j, W, 1);
+  if (pts.length < 2) { x.fillStyle = '#9a7b5c'; x.font = '12px sans-serif'; x.fillText('collecting… a point every few minutes', 12, 58); $('range').textContent = ''; return; }
+  const ts = pts.map(p => p.t), mn = Math.floor(Math.min(...ts) - 0.5), mx = Math.ceil(Math.max(...ts) + 0.5);
+  const X = i => Math.round(8 + i * (W - 40) / (pts.length - 1)), Y = t => Math.round(H - 10 - (t - mn) * (H - 24) / (mx - mn));
+  pts.forEach((p, i) => { const hh = Math.round(p.h / 100 * (H - 16)); x.fillStyle = 'rgba(79,163,165,.22)'; x.fillRect(X(i) - 1, H - hh, 3, hh); });
+  x.fillStyle = '#ef7d62';
+  for (let i = 1; i < pts.length; i++) {      // chunky pixel steps
+    const a = Y(pts[i - 1].t), b = Y(pts[i].t), x0 = X(i - 1), x1 = X(i);
+    x.fillRect(x0, a - 1, x1 - x0 + 1, 3); x.fillRect(x1 - 1, Math.min(a, b) - 1, 3, Math.abs(b - a) + 3);
+  }
+  const last = pts[pts.length - 1];
+  x.fillStyle = '#4a3424'; x.fillRect(X(pts.length - 1) - 2, Y(last.t) - 3, 5, 7);
+  x.font = 'bold 11px sans-serif'; x.fillText(mx + '°', W - 28, 12); x.fillText(mn + '°', W - 28, H - 4);
+  $('range').textContent = `${Math.min(...ts).toFixed(1)}–${Math.max(...ts).toFixed(1)} °C`;
+}
+function drawDays(list) {
+  const box = $('days'); box.innerHTML = '';
+  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const byDay = {};
+  list.forEach(m => { const d = new Date(m.ring_epoch * 1000); if (m.ring_epoch) byDay[d.toDateString()] = m; });
+  let tot = 0, n = 0, sn = 0;
+  for (let k = 6; k >= 0; k--) {
+    const d = new Date(); d.setDate(d.getDate() - k);
+    const m = byDay[d.toDateString()], el = document.createElement('div'); el.className = 'day';
+    const cv = document.createElement('canvas'); cv.width = 7; cv.height = 7; cv.className = 'px';
+    let icon = null, txt = '–', z = '';
+    if (m) {
+      if (m.minutes_to_up == null) { icon = ART.bed; txt = '?'; }
+      else { icon = m.snoozes === 0 && m.minutes_to_up <= 10 ? ART.sun : m.snoozes <= 1 ? ART.cloud : ART.bed;
+             txt = m.minutes_to_up + 'm'; tot += m.minutes_to_up; n++; sn += m.snoozes; }
+      z = m.snoozes ? 'z'.repeat(Math.min(m.snoozes, 3)) : '';
+    }
+    if (icon) sprite(cv.getContext('2d'), icon, 0, 0, 1);
+    el.innerHTML = `<div>${names[d.getDay()]}</div>`; el.appendChild(cv);
+    el.insertAdjacentHTML('beforeend', `<div class="m">${txt}</div><div class="z">${z || '&nbsp;'}</div>`);
+    box.appendChild(el);
+  }
+  $('sum').textContent = n ? `Average ${Math.round(tot / n)} min to get up, ${(sn / n).toFixed(1)} snoozes a morning.` : 'No mornings yet. The alarm records one each day.';
+}
+
+/* ---------------- data ---------------- */
+function render() {
+  mood = pickMood(S);
+  $('say').textContent = line(S);
+  $('conn').textContent = S ? (DEMO ? 'demo data' : 'online') : 'offline'; $('conn').className = 'pill' + (S ? ' ok' : '');
+  if (!S) return;
+  const e = S.environment || {}, n = S.insight || {}, hc = n.heater_check || {};
+  $('tT').textContent = e.valid ? e.temperature.toFixed(1) + '°' : '--';
+  $('tH').textContent = e.valid ? Math.round(e.humidity) + '%' : '--';
+  $('tC').textContent = n.comfort_score >= 0 ? n.comfort_score : '--';
+  $('tCl').textContent = n.comfort && n.comfort !== 'unknown' ? n.comfort : 'cozy';
+  const tr = n.trend_c_per_hour;
+  $('heat').textContent = (tr == null ? '' : `Trend ${tr > 0 ? '+' : ''}${tr.toFixed(1)} °C/h. `) +
+    (hc.verdict && hc.verdict !== 'none' ? `Heater check: ${hc.verdict.replace('_', ' ')}${hc.rise_c != null ? ` (${hc.rise_c >= 0 ? '+' : ''}${hc.rise_c.toFixed(1)} °C)` : ''}.` : '');
+  drawHearts(n.bond);
+  const a = S.alarm || {};
+  $('alBtn').textContent = a.enabled ? `Alarm ${String(a.hour).padStart(2, '0')}:${String(a.minute).padStart(2, '0')}` : 'Alarm off';
+  if (document.activeElement !== $('alT')) $('alT').value = `${String(a.hour ?? 7).padStart(2, '0')}:${String(a.minute ?? 30).padStart(2, '0')}`;
+}
+async function getJ(u) { const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function refresh(full) {
+  if (DEMO) { demoData(); render(); drawChart(DAY); drawDays(WAKE); return; }
+  try { S = await getJ('/api/status'); } catch (e) { S = null; }
+  render();
+  if (!S || !full) return;
+  try {
+    const d = await getJ('/api/day');
+    DAY = d.points.map(p => ({t: p.t, h: p.h}));
+    $('chartTitle').textContent = 'Room today';
+    if (DAY.length < 3) {   // young robot: fall back to the last two hours (1 point/min)
+      const h = await getJ('/api/history'); DAY = h.points.map(p => ({t: p.t, h: p.h}));
+      $('chartTitle').textContent = 'Room, last 2 hours';
+    }
+  } catch (e) { DAY = []; }
+  drawChart(DAY);
+  try { WAKE = (await getJ('/api/wakelog')).mornings; } catch (e) { WAKE = []; }
+  drawDays(WAKE);
+}
+async function post(u, b) {
+  if (DEMO) { toast('Demo: nothing sent'); return {success: true}; }
+  try { const r = await fetch(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b || {})});
+        const j = await r.json(); toast(j.message || (j.success ? 'Done' : 'Failed')); refresh(false); return j; }
+  catch (e) { toast('Robot not reachable'); return null; }
+}
+function pet() { burst = 2600; post('/api/pet'); if (S && S.insight) S.insight.bond = Math.min(100, (S.insight.bond ?? 60) + 4); render(); }
+function toggleAlarm() { const r = $('alRow'); r.style.display = r.style.display === 'none' ? 'flex' : 'none'; }
+function saveAlarm() { const [h, m] = $('alT').value.split(':').map(Number); post('/api/alarm', {hour: h, minute: m}).then(() => $('alRow').style.display = 'none'); }
+function offAlarm() { post('/api/alarm/cancel').then(() => $('alRow').style.display = 'none'); }
+function heater() { if (confirm('Press the heater button once?\nPressing again could switch it off or change its timer.')) post('/api/bot/press', {source: 'pet app'}); }
+
+function demoData() {
+  const now = new Date();
+  S = S || {state: 'IDLE', environment: {valid: true, temperature: 17.4, humidity: 38},
+    alarm: {enabled: true, hour: 7, minute: 30, ringing: false},
+    insight: {comfort: 'chilly', comfort_score: 64, humidity_class: 'ok', trend_c_per_hour: 0.6, bond: 72,
+              heater_check: {verdict: 'confirmed', rise_c: 0.9, timer_ended: false}}};
+  if (!DAY.length) for (let i = 0; i < 144; i++) {
+    const hr = (now.getHours() - 24 + i / 6 + 48) % 24;
+    const heat = hr >= 6.5 && hr < 8.5 ? (hr - 6.5) * 1.5 : hr >= 8.5 && hr < 12 ? 3 * Math.exp(-(hr - 8.5) * 0.9) : 0;
+    DAY.push({t: 15.6 + Math.sin(i / 23) * 0.4 + heat + (hr > 18 && hr < 23.5 ? Math.min(1.2, (hr - 18) * 0.8) : 0), h: 42 - heat * 2 + Math.sin(i / 9) * 2});
+  }
+  if (!WAKE.length) [[1, 6, 0], [2, 14, 1], [3, 23, 2], [4, 9, 0], [5, 31, 2], [6, 12, 1]].forEach(([back, m, z]) => {
+    const d = new Date(now); d.setDate(d.getDate() - back); d.setHours(7, 30, 0); WAKE.push({ring_epoch: Math.floor(d / 1000), minutes_to_up: m, snoozes: z});
+  });
+}
+
+function loop(now) { if (burst > 0) { burst -= now - t0; if (burst <= 0) render(); } t0 = now; drawStage(now); requestAnimationFrame(loop); }
+refresh(true); setInterval(() => refresh(false), 5000); setInterval(() => refresh(true), 120000);
+requestAnimationFrame(loop);
+</script>
+</body></html>
